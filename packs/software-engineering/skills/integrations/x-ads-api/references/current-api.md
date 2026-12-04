@@ -6,6 +6,10 @@ verified_current_version: 12
 
 ## Authority and revalidation
 
+Discover official pages via `https://docs.x.com/llms.txt` before resolving
+unfamiliar API families. Explicit retirement notices take precedence over
+older authentication examples in the same documentation.
+
 Use sources in this order:
 
 1. Current X Ads API documentation at `https://docs.x.com/x-ads-api`.
@@ -30,12 +34,14 @@ At verification time:
 - base URL: `https://ads-api.x.com`;
 - the version is the first path segment;
 - HTTPS is required;
-- Ads API calls use OAuth 1.0a signed requests with an API key/secret and an
-  access token for a user who can access the Ads account;
+- Authentication rechecked 2026-12-04: use OAuth 2.0 user-context Bearer tokens
+  with the required Ads scopes; see [authentication.md](authentication.md).
+  OAuth 1.0a is unavailable to new apps and retires on 2027-01-31;
 - identifiers are strings and responses are JSON.
 
-Use a mature OAuth 1.0a library for the target language. Correctly percent-encode
-reserved characters before generating the signature base string.
+Use a maintained OAuth 2.0 library. Do not adopt legacy signing examples.
+The authentication recheck does not extend the verification date of the
+version table or endpoint catalog.
 
 ## Endpoint families
 
@@ -93,7 +99,7 @@ When the target language has weak or no Ads API support:
 
 1. Inspect current official docs and Postman examples for request shape.
 2. Inspect the official Python/Ruby SDKs and any current official samples in
-   other languages for OAuth signing, serialization, pagination, media
+   other languages for serialization, pagination, media
    streaming/chunk boundaries, async polling, and error handling.
 3. Use community implementations only as supporting evidence.
 4. Extract protocol behavior rather than copying language-specific client

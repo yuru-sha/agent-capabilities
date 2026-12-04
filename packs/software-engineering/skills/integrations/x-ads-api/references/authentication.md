@@ -1,83 +1,97 @@
-# Authentication and request signing
+# Authentication and token lifecycle
 
-verified_at: 2026-10-03
+verified_at: 2026-12-04
 
-## Current authentication model
+## Current authentication contract
 
-At verification time the X Ads API uses OAuth 1.0a signed HTTPS requests.
+Use OAuth 2.0 user-context authorization for new Ads API integrations. Send
+the user's access token as `Authorization: Bearer <access_token>` over HTTPS
+to `https://ads-api.x.com`. Verify Ads API approval, the user's account access,
+and the required `ads.read` and/or `ads.write` scopes for the operation.
 
-The integration needs:
+- Apps created on or after 2026-12-01 cannot use OAuth 1.0a (Developer Console
+  notice reported by the maintainer).
+- Previously enabled apps have a migration window ending 2027-01-31.
+  Complete token exchange before that date.
+- OAuth 2.0 app-only authentication is distinct from user context. Consumer
+  Key and Secret remain usable for app-only authentication, but an app-only
+  token is not a substitute for the Ads user's token.
+- OAuth 2.0 Client ID and, for confidential clients, Client Secret are
+  distinct from the legacy API key and secret.
 
-- API key / consumer key;
-- API secret / consumer secret;
-- user access token;
-- user access-token secret;
-- an authenticated user with access to the target Ads account.
+The current Ads authentication page still contains legacy signing and Twurl
+examples. Its retirement notice takes precedence. Do not implement new OAuth
+1.0a clients or assume older SDKs implement OAuth 2.0.
 
-Do not treat OAuth 2.0 bearer-token behavior from other X APIs as
-interchangeable with Ads API authentication without current official evidence.
+## New user authorization
 
-## Signing rules
+Use the official Authorization Code flow with PKCE, a maintained OAuth 2.0
+library, state validation, registered redirect URIs and S256 PKCE. Request
+only the necessary scopes; request `offline.access` when background refresh
+is needed. Confirm the current authorization and token endpoints, client
+authentication rules, and scope requirements in the official reference.
+Never expose confidential client credentials in browser or mobile code.
 
-Use a mature OAuth 1.0a implementation in the target language. Avoid writing
-custom signing code unless the environment leaves no alternative.
+## Token storage and refresh
 
-Verify:
+The migration guide documents a two-hour access-token lifetime and rotating,
+single-use refresh tokens with an approximately six-month lifetime.
+Use returned expiry metadata rather than a fixed refresh timer.
 
-- HTTP method;
-- normalized request URL;
-- percent-encoding;
-- query/body parameters that participate in the signature;
-- nonce/timestamp generation;
-- signature method;
-- Authorization header construction.
+- Store access token, refresh token, expiry, and granted scopes per app/user,
+  encrypted at rest.
+- Refresh before expiry; serialize refreshes across workers and processes
+  for the same app/user and re-read persisted credentials after taking the lock.
+- Persist the replacement token pair and metadata atomically before releasing
+  the lock or using the replacement access token. Use version checks to prevent
+  stale writes.
+- Bound retries and honor rate limits. A timeout may have consumed a refresh
+  token; do not blindly replay it. Recover from durable state, or require
+  authorization again when recovery is not possible.
+- Treat revoked/invalid grants separately from missing scopes, Ads approval,
+  account permissions, transport failures, and rate limits. Do not refresh
+  repeatedly on authorization failures.
 
-A request can be semantically correct yet fail authentication because of
-incorrect encoding or signature-base construction.
+## Legacy migration
 
-## Account access
+Follow the official token-exchange guide for the same app that issued the
+legacy credentials. Enable OAuth 2.0, inventory signing and storage paths,
+and exchange each user's legacy token pair before retirement.
 
-Authentication proves the user identity; it does not prove access to every Ads
-account or resource.
+Use POST `https://api.x.com/2/oauth2/token` with the documented token-exchange
+grant, subject token/type and token secret; use the documented OAuth 2.0
+client authentication method. Verify returned scopes, including Ads scopes,
+before cutover; obtain user authorization if required permissions are absent.
 
-Before an account-scoped workflow:
+Run a resumable, rate-limited exchange with per-user exclusion and outcome
+tracking. Test internal accounts first, then migrate in batches. Retain
+encrypted legacy credentials only for the documented migration/recovery window.
+Do not rely on rollback to OAuth 1.0a after retirement. Remove legacy signing
+and credentials after cutover and the retirement window as appropriate.
+Users with unusable legacy tokens or missed exchanges need OAuth 2.0 login.
 
-1. list or read accessible accounts;
-2. verify the intended account ID;
-3. verify any current role/permission requirement;
-4. verify resource ownership before mutation.
+## Account access and secret handling
 
-Treat authorization errors separately from signature errors.
+List or read accessible accounts, confirm the intended account, verify
+roles/scopes and resource ownership before mutation. A valid token alone
+does not prove Ads account access.
 
-## Secret handling
+Never log tokens, token secrets, client secrets, Authorization headers,
+credential-bearing request bodies or environment values. Log only
+non-secret operation/account/resource identifiers, HTTP status and sanitized
+error/correlation metadata.
 
-Never log or persist:
+## Verification and sources
 
-- API secrets;
-- access-token secrets;
-- full OAuth Authorization headers;
-- raw credential-bearing requests;
-- secret values from environment/configuration.
+Test authorization state and PKCE validation, scope checks, token exchange,
+expiry, rotation, concurrent refresh, ambiguous failures, revoked grants,
+rate limits and account permission errors with mocked endpoints. Verify
+read-only access before any authorized live mutation.
 
-Logging may include:
+- https://docs.x.com/x-ads-api/fundamentals/making-authenticated-requests
+- https://docs.x.com/fundamentals/authentication/oauth-2-0/oauth-1-0a-token-exchange
+- https://docs.x.com/llms.txt
 
-- operation name;
-- Ads account ID where appropriate;
-- resource ID;
-- HTTP status;
-- X request/correlation ID if returned;
-- structured non-secret error code.
-
-## Clock skew
-
-OAuth 1.0a depends on timestamps. When signature failures appear intermittent,
-check system clock synchronization before changing request logic.
-
-## Cross-language research
-
-When the target language has no maintained Ads SDK, inspect X-maintained
-Python/Ruby SDKs and the official Postman collection for protocol intent, then
-implement with the target language's established OAuth 1.0a and HTTP stack.
-
-Do not copy SDK credential-loading patterns, global mutable clients, or retry
-behavior merely because they are convenient in another language.
+Re-check these sources before implementation, especially during the migration
+window. Use official SDKs for protocol examples only after verifying their
+authentication support against the current contract.

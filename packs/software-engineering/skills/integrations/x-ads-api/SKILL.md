@@ -12,6 +12,8 @@ Campaign -> Line Item -> Media -> Ad pipeline.
 ## Non-negotiable principles
 
 - Official documentation first.
+- Use OAuth 2.0 user context for new Ads API integrations; OAuth 1.0a is
+  legacy-only and retires on 2027-01-31. Read the authentication reference.
 - Never assume remembered X Ads API behavior is current.
 - Cross-reference official implementations in other languages when useful.
 - Extract protocol behavior rather than copying language-specific code.
@@ -24,7 +26,7 @@ Campaign -> Line Item -> Media -> Ad pipeline.
 
 ## Freshness gate
 
-The local references record `verified_at: 2026-10-03` and use a 30-day
+Each local reference records its own `verified_at` date. Use a 30-day
 freshness threshold. Before implementation, re-check the official X Ads API
 documentation when the verification is older than 30 days.
 
@@ -38,7 +40,7 @@ Re-check even inside 30 days when any of these are true:
 
 Read [references/current-api.md](references/current-api.md) first. Treat the
 official endpoint reference as authoritative over an SDK or sample when they
-conflict. Record the re-verification date when updating this Skill.
+conflict. Explicit authentication retirement notices override legacy examples. Record the re-verification date when updating this Skill.
 
 ## Workflow
 
@@ -83,11 +85,11 @@ conflict. Record the re-verification date when updating this Skill.
 Do not restrict research to the target implementation language. If the target
 language lacks an official Ads library, inspect current X documentation,
 official protocol examples/Postman material, and official libraries or samples
-in other languages to understand HTTP semantics, OAuth signing, encoding,
+in other languages to understand HTTP semantics, OAuth 2.0 token handling, encoding,
 multipart/chunk behavior, pagination, async processing, polling, and lifecycle.
 
 Then implement those protocol semantics idiomatically in the target language.
-Prefer its established OAuth 1.0a and HTTP libraries instead of porting an SDK's
+Prefer its established OAuth 2.0 and HTTP libraries instead of porting an SDK's
 internal architecture. Keep X-specific transport and resource semantics
 separate from language-specific adapters.
 
@@ -109,8 +111,8 @@ separate from language-specific adapters.
 
 - [current-api.md](references/current-api.md): verified API version, source
   priority, freshness rules, and official implementation research.
-- [authentication.md](references/authentication.md): OAuth 1.0a, request signing,
-  account access, secret handling, and cross-language implementation guidance.
+- [authentication.md](references/authentication.md): OAuth 2.0 user authorization, token rotation,
+  account access, secret handling, and legacy token migration.
 - [endpoints.md](references/endpoints.md): current endpoint-family catalog across
   accounts, campaign management, targeting, creatives, audiences, catalog, lead
   generation, analytics, and measurement.

@@ -1,7 +1,7 @@
 schema: 1
 id: x-ads
 kind: integration
-description: Research and integrate the current X Ads API across campaign, creative, media, audience, catalog, lead generation, and reporting workflows.
+description: Research and integrate the current X Ads API (OAuth 2.0 user context) across campaign, creative, media, audience, catalog, lead generation, and reporting workflows.
 
 skills:
   include:
