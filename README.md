@@ -100,7 +100,7 @@ For projects that interact with note.com's undocumented web APIs, select the
 `note-com` Profile. It adds note.com-specific API research and safety guidance;
 the consuming project still owns implementation and authorization boundaries.
 
-For projects that manage advertising through X Ads API, select the `x-ads`
+For projects that manage advertising through X Ads API, use OAuth 2.0 user context and select the `x-ads`
 Profile. It adds freshness-gated, language-independent guidance for campaign and
 creative resource resolution, media handling, lifecycle diagnosis, and
 analytics/reporting.
