@@ -11,7 +11,8 @@ Campaign -> Line Item -> Media -> Ad pipeline.
 
 ## Non-negotiable principles
 
-- Official documentation first.
+- Official documentation first; use the live upstream X Skill for shared X API
+  guidance, not a vendored copy.
 - Use OAuth 2.0 user context for new Ads API integrations; OAuth 1.0a is
   legacy-only and retires on 2027-01-31. Read the authentication reference.
 - Never assume remembered X Ads API behavior is current.
@@ -38,7 +39,8 @@ Re-check even inside 30 days when any of these are true:
 - a request or response schema differs from the reference;
 - an unexpected 4xx validation error suggests the contract changed.
 
-Read [references/current-api.md](references/current-api.md) first. Treat the
+Read [references/current-api.md](references/current-api.md) first and follow its
+upstream discovery procedure on each new task, even inside the freshness window. Treat the
 official endpoint reference as authoritative over an SDK or sample when they
 conflict. Explicit authentication retirement notices override legacy examples. Record the re-verification date when updating this Skill.
 

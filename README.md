@@ -104,6 +104,9 @@ For projects that manage advertising through X Ads API, use OAuth 2.0 user conte
 Profile. It adds freshness-gated, language-independent guidance for campaign and
 creative resource resolution, media handling, lifecycle diagnosis, and
 analytics/reporting.
+It consults the live [official X Skill](https://docs.x.com/skill.md) and
+[Ads documentation index](https://docs.x.com/x-ads-api/llms.txt) while retaining
+Ads-specific implementation guidance.
 
 For projects that integrate with Dropbox, select the `dropbox` Profile. It adds
 freshness-gated, language-independent guidance for OAuth, files and folders,

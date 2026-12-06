@@ -75,7 +75,7 @@ testing、review、optimization、operations などを公式側が継続的に�
 
 note.com の非公式Web APIを使うプロジェクトでは `note-com` Profile を選択します。note.com 固有のAPI調査・安全境界を導入します。実装や認可の範囲は、利用するプロジェクト側の契約に従います。
 
-X Ads API を扱うプロジェクトでは OAuth 2.0 のユーザー認証を使用し、`x-ads` Profile を選択します。現行仕様の freshness 確認を前提に、広告タイプからのリソース依存解決、メディア処理、ライフサイクル診断、分析・レポート取得を言語非依存で支援します。
+X Ads API を扱うプロジェクトでは OAuth 2.0 のユーザー認証を使用し、`x-ads` Profile を選択します。現行仕様の freshness 確認を前提に、広告タイプからのリソース依存解決、メディア処理、ライフサイクル診断、分析・レポート取得を言語非依存で支援します。公式 [X Skill](https://docs.x.com/skill.md) と [Ads ドキュメント索引](https://docs.x.com/x-ads-api/llms.txt) を動的に参照し、Ads 固有の実装指針を補完します。
 
 Dropbox API を扱うプロジェクトでは `dropbox` Profile を選択します。OAuth、ファイル/フォルダー、ストリーミングと upload session、cursor ベースの差分追跡、共有、namespace/team space、retry と並列 write 制御を現行仕様の確認付きで言語非依存に支援します。
 
