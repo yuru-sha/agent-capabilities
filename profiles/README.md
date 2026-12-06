@@ -17,7 +17,7 @@ agents by ID. `go+sqlite` is a generated bundle name, not a source Profile.
 
 The `workflows` Profile contains every Skill in the
 `packs/operations/github` pack: ready and draft pull requests, Copilot
-review requests, releases, security alerts, issue creation, clarification,
+review requests, releases, security alerts, branch protection, issue creation, clarification,
 decomposition, post-merge cleanup, and Orca Automation lock recovery.
 
 The `review-mode` Skill is included in both `github` and `workflows`. It uses the OMP `reviewer` role for an independent session and composes relevant specialists. Invoke pstack-omp `interrogate` only when the caller explicitly requests an adversarial panel. Report-only is the default; explicit caller policy is required for GitHub comments. Review never fixes the PR.
@@ -35,7 +35,7 @@ enable the scheduled handoff and keep lifecycle manual. Use
 
 The `github` Profile selects the GitHub operation Skills without the removed
 generic commit/push Skill. It includes both read and mutation workflows such as
-creating PRs and issues, publishing releases, and security-alert operations.
+creating PRs and issues, publishing releases, security-alert operations, and branch protection.
 
 The engineering Profiles select content from
 `packs/software-engineering/skills/` and their agent IDs resolve from

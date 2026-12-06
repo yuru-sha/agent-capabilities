@@ -45,6 +45,10 @@ The workflow Skills contain the exact operation-specific forms, including
 `gh api`, and `gh auth status`. Follow the target repository's instructions
 and authentication state before running them.
 
+Branch protection uses `gh repo view` and `gh api` to inspect public repositories,
+read existing branch protection and effective rules, and apply explicitly authorized
+changes with repository administration permissions.
+
 ## Language and runtime command families
 
 Language Skills are intentionally toolchain-aware but toolchain-agnostic. They
