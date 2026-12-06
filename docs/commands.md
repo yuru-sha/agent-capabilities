@@ -146,6 +146,16 @@ CLI installation is required.
 
 ## External platform skills
 
+X API (separate from X Ads API):
+
+```sh
+npx skills add https://docs.x.com --all
+```
+
+The `x-api` Profile uses this project-scope form of the
+[official installation guidance](https://docs.x.com/tools/skill-md).
+It does not install the local `x-ads-api` Skill.
+
 Convex:
 
 ```sh

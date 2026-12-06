@@ -14,7 +14,7 @@ AI コーディングエージェント向けに、再利用可能な Skills、�
 - GitHub 操作 Skills 13 個。PR の作成・独立レビュー、Issue の要件整理・分割・作成、Copilot review、レビュースレッドへの返信、GitHub release、security alert、マージ後の cleanup、Orca Automation のロック復旧を扱います。
 - Issue を ORCA から OMP に自動で引き渡す Automation と、PR stack の Babysit → Shipping を手動実行する Automation Prompt 2 個
 - 薄い専門セレクタ 2 個: `database-reviewer`、`infrastructure-reviewer`
-- 言語、データベース、アーキテクチャ、Terraform、フロントエンド、外部サービス統合、外部 Skills / platform、横断機能、GitHub ワークフロー向けの組み合わせ可能な Profiles 40 個
+- 言語、データベース、アーキテクチャ、Terraform、フロントエンド、外部サービス統合、外部 Skills / platform、横断機能、GitHub ワークフロー向けの組み合わせ可能な Profiles 41 個
 - `.agents/skills/verify-agent-capabilities/` 配下のローカル検証 Skill 1 個
 
 機能は [`software-engineering` pack](packs/README.md) と `operations/github` pack に分類されています。各プロジェクトでは Profiles を使って pack の機能を組み合わせます。
@@ -75,7 +75,9 @@ testing、review、optimization、operations などを公式側が継続的に�
 
 note.com の非公式Web APIを使うプロジェクトでは `note-com` Profile を選択します。note.com 固有のAPI調査・安全境界を導入します。実装や認可の範囲は、利用するプロジェクト側の契約に従います。
 
-X Ads API を扱うプロジェクトでは OAuth 2.0 のユーザー認証を使用し、`x-ads` Profile を選択します。現行仕様の freshness 確認を前提に、広告タイプからのリソース依存解決、メディア処理、ライフサイクル診断、分析・レポート取得を言語非依存で支援します。公式 [X Skill](https://docs.x.com/skill.md) と [Ads ドキュメント索引](https://docs.x.com/x-ads-api/llms.txt) を動的に参照し、Ads 固有の実装指針を補完します。
+一般の X API を扱うプロジェクトでは `x-api` Profile を選択します。project scope で X の [公式 Agent Skill](https://docs.x.com/tools/skill-md) を `https://docs.x.com` から直接導入し、複製はしません。広告向けの `x-ads` とは独立しており、必要に応じて両方を合成できます。
+
+X Ads API を扱うプロジェクトでは OAuth 2.0 のユーザー認証を使用し、`x-ads` Profile を選択します。現行仕様の freshness 確認を前提に、広告タイプからのリソース依存解決、メディア処理、ライフサイクル診断、分析・レポート取得を言語非依存で支援します。
 
 Dropbox API を扱うプロジェクトでは `dropbox` Profile を選択します。OAuth、ファイル/フォルダー、ストリーミングと upload session、cursor ベースの差分追跡、共有、namespace/team space、retry と並列 write 制御を現行仕様の確認付きで言語非依存に支援します。
 
