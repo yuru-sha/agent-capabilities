@@ -6,8 +6,11 @@ verified_current_version: 12
 
 ## Authority and revalidation
 
-Discover official pages via `https://docs.x.com/llms.txt` before resolving
-unfamiliar API families. Explicit retirement notices take precedence over
+Discover Ads-specific pages via `https://docs.x.com/x-ads-api/llms.txt` before
+resolving unfamiliar Ads API families. Use `https://docs.x.com/llms.txt` to
+locate shared authentication documentation when needed. The general X API
+Skill belongs to the separate `x-api` Profile; do not assume X API v2 hosts,
+paths, scopes, pagination, or limits apply to Ads API endpoints. Explicit retirement notices take precedence over
 older authentication examples in the same documentation.
 
 Use sources in this order:

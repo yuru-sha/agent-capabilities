@@ -77,6 +77,48 @@ class InstallProfileTests(unittest.TestCase):
         self.assertTrue(plan.skills)
         self.assertTrue(plan.agents)
 
+    def test_x_api_and_x_ads_profiles_are_independent_and_composable(self):
+        with patch.dict(
+            INSTALLER_GLOBALS,
+            {
+                "PROFILE_ROOT": ROOT / "profiles",
+                "SOURCE_ROOT": ROOT,
+                "AGENT_ROOT": ROOT / "packs" / "software-engineering" / "agents",
+            },
+        ):
+            api = INSTALLER["build_install_plan"](["x-api"])
+            ads = INSTALLER["build_install_plan"](["x-ads"])
+            combined = INSTALLER["build_install_plan"](["x-api", "x-ads"])
+
+        upstream = INSTALLER["ExternalSkill"]("https://docs.x.com", "all")
+        self.assertEqual(api.skills, ())
+        self.assertEqual(api.agents, ())
+        self.assertEqual(api.external_skills, (upstream,))
+        self.assertEqual(ads.external_skills, ())
+        self.assertEqual([name for name, _ in ads.skills], ["x-ads-api"])
+        self.assertEqual(combined.skills, ads.skills)
+        self.assertEqual(combined.external_skills, api.external_skills)
+
+        target = self.root / "target"
+        target.mkdir()
+        with patch.object(
+            INSTALLER["subprocess"],
+            "run",
+            return_value=type("Result", (), {"returncode": 0})(),
+        ) as command:
+            self.assertEqual(
+                INSTALLER["install_profiles"](
+                    api, agent="codex", scope="project",
+                    target=target, from_local=False,
+                ),
+                0,
+            )
+        command.assert_called_once_with(
+            ["npx", "skills", "add", "https://docs.x.com", "--all"],
+            cwd=target,
+            check=False,
+        )
+
     def test_union_plan_deduplicates_profiles_skills_agents_and_external_skills(self):
         self.add_skill("skills/alpha", "alpha")
         self.add_agent("planner")

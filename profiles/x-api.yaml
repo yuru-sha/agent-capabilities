@@ -1,0 +1,14 @@
+schema: 1
+id: x-api
+kind: external-skill
+description: Official X API Agent Skill maintained by X for general X API integrations.
+
+skills:
+  include: []
+
+agents:
+  include: []
+
+external_skills:
+  - source: https://docs.x.com
+    skills: all

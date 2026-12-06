@@ -92,6 +92,13 @@ profiles:
   - note-com
 ```
 
+The `x-api` Profile installs the [official X Agent Skill](https://docs.x.com/tools/skill-md)
+from `https://docs.x.com` using the existing external Skill installer for
+project scope. User scope reports the dependency without installing it.
+It is independent of `x-ads`; select both only when both API domains are needed.
+No local copy or wrapper Skill is distributed. Reinstall or update the upstream
+Skill using its supported CLI when needed.
+
 The `x-ads` Profile installs the `x-ads-api` Skill for projects that create,
 manage, or report on X advertising. It is language-independent and requires
 fresh official API verification before relying on endpoint, enum, metric, or

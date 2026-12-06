@@ -18,7 +18,7 @@ references, pstack means [negoro26/pstack-omp](https://github.com/negoro26/pstac
 - 14 GitHub workflow Skills: pull request creation/review operations, issue clarification and decomposition, issue creation, Copilot review requests, review-thread replies, GitHub releases, security alerts, branch protection, post-merge cleanup, and Orca Automation lock recovery
 - 2 Orca Automation prompts: scheduled Issue-to-OMP handoff and manually run PR lifecycle
 - 2 thin specialist selectors: `database-reviewer`, `infrastructure-reviewer`
-- 40 composable Profiles, spanning languages, databases, architecture, Terraform, frontend, integrations, external Skills/platforms, cross-cutting guidance, and GitHub workflows
+- 41 composable Profiles, spanning languages, databases, architecture, Terraform, frontend, integrations, external Skills/platforms, cross-cutting guidance, and GitHub workflows
 - 1 local verification Skill under `.agents/skills/verify-agent-capabilities/`
 
 The capabilities are physically grouped into the
@@ -99,6 +99,11 @@ Use `security-review` alongside it only for broader cross-engine trust boundarie
 For projects that interact with note.com's undocumented web APIs, select the
 `note-com` Profile. It adds note.com-specific API research and safety guidance;
 the consuming project still owns implementation and authorization boundaries.
+
+For projects using the general X API, select the `x-api` Profile. It installs
+X's [official Agent Skill](https://docs.x.com/tools/skill-md) directly from
+`https://docs.x.com` for project scope, without vendoring it. Select `x-ads`
+separately for advertising, or compose both Profiles when needed.
 
 For projects that manage advertising through X Ads API, use OAuth 2.0 user context and select the `x-ads`
 Profile. It adds freshness-gated, language-independent guidance for campaign and

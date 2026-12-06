@@ -112,6 +112,10 @@ reads, and write-safety caveats. Its endpoint catalog is based on the linked
 third-party survey and must be revalidated before implementation. It does not
 add runtime code or authorize an integrating project's API operations.
 
+The `x-api` Profile installs X-maintained general API guidance from
+`https://docs.x.com` as an external Skill, without increasing the bundled Skill
+count. It is independent of the advertising Profile.
+
 `x-ads-api` uses the current official X Ads API documentation as the primary
 source and applies a 30-day freshness gate. It resolves resource dependencies
 from advertising type instead of a fixed hierarchy, prefers reusable assets and
@@ -204,7 +208,7 @@ agent-capabilities/
 │       │           post-merge-cleanup}/SKILL.md
 │       ├── automations/{issue-omp-handoff,issue-pr-lifecycle}.md
 ├── profiles/{go,typescript,python3,rust,dart,flutter,embedded-cpp,esp-idf,lvgl,embedded-peripherals,embedded-motion,voice-ai,ble,esp-now,device-websocket,postgresql,mysql,sqlite,openapi,
-│             cross-cutting,terraform,frontend,redis,bullmq,convex,tanteki,vercel-agent-skills,note-com,x-ads,dropbox,youtube,meta-marketing,smartnews-marketing,tiktok-business,line-yahoo-ads,google-ads,workflows,github}.yaml
+│             cross-cutting,terraform,frontend,redis,bullmq,convex,tanteki,vercel-agent-skills,note-com,x-api,x-ads,dropbox,youtube,meta-marketing,smartnews-marketing,tiktok-business,line-yahoo-ads,google-ads,workflows,github}.yaml
 ├── scripts/install-profile
 └── docs/
 ```
