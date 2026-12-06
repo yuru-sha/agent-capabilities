@@ -1,0 +1,3 @@
+interface:
+  display_name: "GitHub Branch Protection"
+  short_description: "Protect public repository main branches"
