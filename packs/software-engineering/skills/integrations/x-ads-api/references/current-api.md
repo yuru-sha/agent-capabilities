@@ -25,10 +25,11 @@ Use sources in this order:
 Official SDKs can lag the API. When an SDK or sample conflicts with current
 endpoint documentation, follow the current endpoint documentation.
 
-At verification time, the official version table listed v12 (`/12/`) as the
-latest version and showed v11 as also not yet deprecated. Do not hard-code that
-assumption beyond the freshness window. Inspect the `x-current-api-version`
-response header and `x-api-warn` deprecation header when available.
+Version table rechecked 2026-12-11: the official version table still lists
+v12 (`/12/`) as latest and v11 without a deprecation date. This check does
+not extend the verification date of the endpoint catalog. Inspect the
+`x-current-api-version` response header and `x-api-warn` deprecation header
+when available. See the [official version table](https://docs.x.com/x-ads-api/fundamentals/versioning).
 
 ## Authentication and transport
 
@@ -37,14 +38,16 @@ At verification time:
 - base URL: `https://ads-api.x.com`;
 - the version is the first path segment;
 - HTTPS is required;
-- Authentication rechecked 2026-12-04: use OAuth 2.0 user-context Bearer tokens
-  with the required Ads scopes; see [authentication.md](authentication.md).
-  OAuth 1.0a is unavailable to new apps and retires on 2027-01-31;
+- OAuth 2.0 user-context Bearer tokens with the required Ads scopes; see
+  [authentication.md](authentication.md). OAuth 1.0a is disabled for newly
+  created apps and existing enabled apps may use it only until 2027-03-31.
+  See the [official authentication notice](https://docs.x.com/x-ads-api/fundamentals/making-authenticated-requests)
+  and [OAuth 1.0a token exchange guide](https://docs.x.com/fundamentals/authentication/oauth-2-0/oauth-1-0a-token-exchange).
 - identifiers are strings and responses are JSON.
 
 Use a maintained OAuth 2.0 library. Do not adopt legacy signing examples.
-The authentication recheck does not extend the verification date of the
-version table or endpoint catalog.
+OAuth retirement timeline rechecked 2026-12-11; this check does not extend the
+verification date of the version table or endpoint catalog.
 
 ## Endpoint families
 

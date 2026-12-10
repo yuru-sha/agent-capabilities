@@ -58,6 +58,14 @@ Recent days may be incomplete or omitted depending on the report. Do not interpr
 
 Preserve "no row", zero, null, and unavailable/deprecated metric states distinctly.
 
+The view-count definitions changed in 2026. `views` for video formats includes
+co-views when multiple people watch together on a television.
+`averageConcurrentViewers` and `peakConcurrentViewers` also include co-viewers.
+`engagedViews` excludes co-views and counts playback past the first frame or a
+click/tap to play. Record the metric definition when comparing data across the
+change. See [YouTube Analytics metrics](https://developers.google.com/youtube/analytics/metrics)
+and the [Analytics and Reporting API revision history](https://developers.google.com/youtube/analytics/revision_history).
+
 ## Analytics versus Reporting
 
 Choose Analytics when the caller needs ad-hoc, filtered, sorted, targeted answers.

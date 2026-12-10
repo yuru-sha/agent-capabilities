@@ -1,6 +1,7 @@
 ---
 name: x-ads-api
 description: Use when researching, designing, implementing, or maintaining X Ads API integrations for campaign management, creatives, media, audiences, catalog/lead-generation workflows, and analytics/reporting in any programming language.
+disable-model-invocation: true
 ---
 
 # X Ads API
@@ -12,8 +13,9 @@ Campaign -> Line Item -> Media -> Ad pipeline.
 ## Non-negotiable principles
 
 - Official documentation first.
-- Use OAuth 2.0 user context for new Ads API integrations; OAuth 1.0a is
-  legacy-only and retires on 2027-01-31. Read the authentication reference.
+- Use OAuth 2.0 user context for new Ads API integrations. OAuth 1.0a is
+  disabled for newly created apps; existing enabled apps may use it only until
+  2027-03-31. Read the authentication reference.
 - Never assume remembered X Ads API behavior is current.
 - Cross-reference official implementations in other languages when useful.
 - Extract protocol behavior rather than copying language-specific code.

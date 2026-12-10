@@ -7,15 +7,23 @@ freshness_days: 30
 
 Use sources in this order:
 
-1. Dropbox HTTP API reference:
-   https://www.dropbox.com/developers/documentation/http/documentation
-2. Dropbox developer guides:
-   https://developers.dropbox.com/
+1. Current Dropbox API reference and OpenAPI definition:
+   https://docs.dropboxapi.com/dropbox-api/api-reference/llms.txt
+   https://docs.dropboxapi.com/openapi.json
+2. Current Dropbox developer guides:
+   https://docs.dropboxapi.com/dropbox-api/llms.txt
 3. Official Dropbox SDKs and generated API types.
 4. Official examples and blog posts.
 5. Third-party material only when official sources do not cover the question.
 
-If an SDK conflicts with the current HTTP reference, follow the HTTP reference.
+The former HTTP reference URL at
+https://www.dropbox.com/developers/documentation/http/documentation no longer
+serves the API reference. Use the current docs site and OpenAPI definition.
+
+Partial official-source check on 2026-12-11: checked the current reference
+index, OAuth guide, and Detecting Changes guide. This did not re-verify endpoint
+details across the bundled references; `verified_at` remains 2026-10-03.
+If an SDK conflicts with the current Dropbox API reference, follow the current reference.
 
 ## Freshness rules
 

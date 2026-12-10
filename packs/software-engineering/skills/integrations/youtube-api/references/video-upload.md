@@ -36,6 +36,15 @@ Official guidance currently calls out 500, 502, 503, and 504 as resumable-upload
 
 ## Metadata and publication
 
+Set `status.privacyStatus` explicitly on every upload. The current
+`videos.insert` reference says omission defaults to `public`, including for
+uploads from unverified API projects. Do not rely on that default.
+
+The current API revision history also says
+`paidProductPlacementDetails.hasPaidProductPlacement` no longer defaults to
+`false`. If you need to declare that a video has no paid product placement, set
+the property to `false` explicitly.
+
 Validate current fields before setting:
 
 - title;
@@ -47,7 +56,8 @@ Validate current fields before setting:
 - audience/made-for-kids flags where applicable;
 - recording/location/language metadata when relevant.
 
-Do not silently default privacy to public.
+See the [videos.insert reference](https://developers.google.com/youtube/data/reference/rest/v3/videos/insert)
+and [Data API revision history](https://developers.google.com/youtube/data/revision_history).
 
 Scheduled publication has eligibility and field constraints; confirm the current `status` contract before relying on it.
 

@@ -8,6 +8,15 @@ Advertiser -> Campaign -> Ad Group -> Ad
 
 Do not assume every workflow maps identically to that shape. Upgraded Smart+ has dedicated campaign/ad-group operations and compatibility behavior.
 
+## Migration notice
+
+TikTok's official Marketing API overview states that from 2027-01-01, v1.3
+Legacy Manual Flow create/copy and ad-group/ad creation endpoints no longer
+support non-Search campaigns with Sales, App Promotion, or Lead Generation
+objectives. Migrate affected workflows to Upgraded Smart+ APIs. Do not infer
+that this change applies to Search campaigns or other workflows. See the
+[official notice](https://business-api.tiktok.com/portal/docs/marketing-api/v2.0).
+
 ## Plan resources first
 
 For each requested operation mark resources as:

@@ -1,6 +1,7 @@
 ---
 name: google-ads-api
 description: Use when integrating with Google Ads API to manage accounts, campaigns, ad groups, ads, assets, criteria, conversions, or reporting with GAQL, mutations, batch jobs, and resilient quota-aware execution.
+disable-model-invocation: true
 ---
 
 # Google Ads API
@@ -23,7 +24,10 @@ Use this Skill to design and operate language-independent Google Ads API integra
 
 ## Freshness gate
 
-The bundled references were verified against official Google Ads API documentation on `2026-10-05`. At that time the latest documented line is Google Ads API v25, with v25.2 released on 2026-09-23.
+The version and lifecycle snapshot was checked against official Google Ads API
+documentation on `2026-12-11`. This check did not re-verify every bundled
+reference claim. See [references/current-api.md](references/current-api.md) for
+the checked version and lifecycle details.
 
 Re-check official documentation before execution when:
 - 30 days have passed;
@@ -48,7 +52,8 @@ Read [references/current-api.md](references/current-api.md) first.
 
 ## Reference map
 
-- [current-api.md](references/current-api.md): versioning, official sources, current v25/v25.2 baseline, deprecations, and freshness.
+- [current-api.md](references/current-api.md): version and lifecycle snapshot
+  checked 2026-12-11, official sources, and version-sensitive areas.
 - [authentication-and-account-context.md](references/authentication-and-account-context.md): OAuth 2.0, developer tokens, customer IDs, manager accounts, headers, and secrets.
 - [resource-and-mutation-model.md](references/resource-and-mutation-model.md): resources, services, mutate patterns, update masks, temporary IDs, validation, and partial failure.
 - [gaql-and-reporting.md](references/gaql-and-reporting.md): GAQL, Search/SearchStream, pagination/streaming, field compatibility, reporting, dates, segments, and reproducibility.

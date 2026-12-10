@@ -10,6 +10,7 @@ reference. Confirm the concrete request, scope, errors, and limits before use.
 - metadata: `/files/get_metadata`
 - list folder: `/files/list_folder`
 - continue listing / consume changes: `/files/list_folder/continue`
+- latest folder cursor for change tracking: `/files/list_folder/get_latest_cursor`
 - create folder: `/files/create_folder_v2`
 - copy: `/files/copy_v2`
 - move/rename: `/files/move_v2`

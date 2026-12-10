@@ -28,12 +28,14 @@ Current LINE Ads manuals describe:
 
 ## Current-platform caution
 
-Some indexed manuals still carry the "LINE広告" title even though the product has been unified into LINEヤフー広告. Use them for behavior only after checking current product notices and the actual management UI.
+Some indexed manuals still carry the "LINE広告" title. Use them only to interpret behavior that remains in LINEヤフー広告, after checking current product notices and the management UI. The separate LINE Ads service stopped delivery in Japan on 2026-10-26, including API creation and editing. Do not use its legacy tools or API to manage current campaigns.
 
-Do not hard-code placement lists from an old manual. For example, LINE VOOM advertising delivery ended with the service on 2026-09-30, while historical performance remains reportable.
+Do not hard-code placement lists from an old manual. LINE VOOM delivery ended on 2026-09-30. Historical performance remains available in performance reports.
 
 Primary sources:
 - https://www.lycbiz.com/jp/service/ly-ads/displayads-auc/
 - https://www.lycbiz.com/jp/manual/line-ads/ad_001/
 - https://www.lycbiz.com/jp/manual/line-ads/ad_002/
 - https://www.lycbiz.com/jp/manual/line-ads/ad_005/
+- https://www.lycbiz.com/jp/news/line-ads/20261026/
+- https://www.lycbiz.com/jp/news/ly-ads/20260730/

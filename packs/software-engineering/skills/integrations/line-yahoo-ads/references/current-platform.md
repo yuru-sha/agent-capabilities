@@ -9,7 +9,7 @@ LINEヤフー広告 currently presents:
 - Display Ads (Auction) (ディスプレイ広告（運用型）; combining the former Yahoo! display-auction and LINE Ads offering)
 - Display Ads (Guaranteed) (ディスプレイ広告（予約型）)
 
-LINEヤフー announced the unified naming from 2026-04-01. Current product pages and notices take precedence over remembered Yahoo!広告 / LINE広告 terminology.
+LINEヤフー completed the platform unification on 2026-04-01. The separate LINE Ads service stopped delivery in Japan on 2026-10-26, including new creation and editing through its API. Do not treat legacy LINE Ads as an active standalone product; use LINEヤフー広告 for current campaigns.
 
 ## Source priority
 
@@ -24,6 +24,14 @@ Primary sources:
 - https://www.lycbiz.com/jp/service/ly-ads/displayads-auc/
 - https://www.lycbiz.com/jp/service/ly-ads/displayads-guarantee/
 - https://www.lycbiz.com/jp/manual/line-ads/
+
+## Supplemental official-source check
+
+Checked on 2026-12-11: the current service page, LINEヤフー広告 update index, the LINE Ads shutdown notice, and the LINE VOOM delivery-end notice. This is a partial check, not a re-verification of all product manuals, media sheets, submission rules, or reports; `verified_at` above remains unchanged.
+
+- https://www.lycbiz.com/jp/news/line-ads/20261026/
+- https://www.lycbiz.com/jp/news/ly-ads/20260730/
+- https://www.lycbiz.com/jp/news/ly-ads/update/
 
 ## Migration rule
 

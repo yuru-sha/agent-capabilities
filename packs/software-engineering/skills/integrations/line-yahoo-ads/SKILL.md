@@ -1,6 +1,7 @@
 ---
 name: line-yahoo-ads
 description: Use when planning, trafficking, reviewing, launching, or reporting LINE Yahoo Ads across Search Ads, Display Ads (Auction), and Display Ads (Guaranteed) in the LINE Yahoo advertising management tools.
+disable-model-invocation: true
 ---
 
 # LINE Yahoo Ads

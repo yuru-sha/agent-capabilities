@@ -25,4 +25,7 @@ introduced for certain allowlisted developer apps.
 - confirm the developer app is allowlisted;
 - resolve business ownership and ad-account access;
 - verify catalog review/status before dependent delivery;
-- validate product-set filter rules against the current schema.
+- validate product-set filter rules against the current schema;
+- Consider `return_existing_if_duplicate` during product-set creation to return
+  an existing matching set instead of creating a duplicate. Verify the current
+  request schema and allowlisting in the [official Marketing API documentation](https://ads.smartnews.com/developers).
