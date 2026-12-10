@@ -1,6 +1,7 @@
 ---
 name: dropbox-api
 description: Use when researching, designing, implementing, reviewing, or maintaining Dropbox API integrations for authentication, files/folders, transfers, change tracking, sharing, namespaces, team content, and resilience in any programming language.
+disable-model-invocation: true
 ---
 
 # Dropbox API

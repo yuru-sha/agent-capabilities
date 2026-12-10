@@ -47,6 +47,14 @@ assume a historical publisher/platform-position matrix remains valid.
 Automation and Advantage-family controls can change defaults and required
 payload shape. Verify current automation fields before implementation.
 
+For eligible Sales campaign ad sets that target `user_device` or `user_os`,
+v27.0 enables "Reach more people across other mobile devices" when
+`targeting.targeting_automation.individual_setting.device` is omitted. Set
+`device` to `0` to keep delivery limited to the devices and operating systems
+specified in targeting. This default does not apply to special-ad-category ad
+sets or Sales campaigns using the Mobile App conversion location. See [Meta
+Marketing API v27.0 changes](https://developers.facebook.com/documentation/ads-commerce/marketing-api/marketing-api-changelog/version27.0).
+
 ## Safe creation pattern
 
 Unless explicitly asked to launch immediately:

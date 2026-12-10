@@ -9,10 +9,11 @@ the user's access token as `Authorization: Bearer <access_token>` over HTTPS
 to `https://ads-api.x.com`. Verify Ads API approval, the user's account access,
 and the required `ads.read` and/or `ads.write` scopes for the operation.
 
-- Apps created on or after 2026-12-01 cannot use OAuth 1.0a (Developer Console
-  notice reported by the maintainer).
-- Previously enabled apps have a migration window ending 2027-01-31.
-  Complete token exchange before that date.
+- Apps created on or after 2026-12-01 cannot use OAuth 1.0a.
+- Existing apps with OAuth 1.0a enabled can continue using it until 2027-03-31;
+  complete token exchange before that date.
+- OAuth 1.0a retirement date rechecked 2026-12-11. Other authentication details
+  retain the reference's 2026-12-04 verification date.
 - OAuth 2.0 app-only authentication is distinct from user context. Consumer
   Key and Secret remain usable for app-only authentication, but an app-only
   token is not a substitute for the Ads user's token.

@@ -1,6 +1,7 @@
 ---
 name: youtube-api
 description: Use when researching, designing, implementing, reviewing, or maintaining YouTube integrations across Data API v3, video uploads, channels, playlists, comments, captions, Analytics, Reporting, and Live Streaming in any programming language.
+disable-model-invocation: true
 ---
 
 # YouTube API
@@ -25,7 +26,13 @@ Use this Skill to translate YouTube product intent into current official API beh
 
 ## Freshness gate
 
-The local references record `verified_at: 2026-10-03` and use a 30-day freshness threshold. Re-check official YouTube documentation before implementation when verification is older than 30 days.
+The current-update check was performed against official YouTube documentation
+on `2026-12-11`. It covered version-sensitive release history, quota guidance,
+Analytics metric changes, Reporting deprecations, upload defaults, resumable
+uploads, and Live broadcast lifecycle guidance. It did not re-verify every
+behavioral claim in every reference. Individual references retain their
+existing verification dates. Re-check official YouTube documentation before
+implementation when verification is older than 30 days.
 
 Re-check even inside 30 days when:
 

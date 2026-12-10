@@ -26,6 +26,14 @@ The mutation best-practices documentation also describes larger special-case lim
 
 Never bake quota values into business logic without a versioned/configurable boundary.
 
+As of 2026-12-11, Google restricts `UserDataService` and
+`OfflineUserDataJobService` Customer Match use for new adopters. New Customer
+Match integrations must use the [Data Manager API](https://developers.google.com/data-manager).
+Google has also restricted `UploadClickConversions` for new adopters since
+2026-06-15 and directs new conversion-upload integrations to Data Manager.
+Check current quota and feature-access guidance before planning either flow:
+https://developers.google.com/google-ads/api/docs/best-practices/quotas
+
 ## Error structure
 
 Google Ads API errors include structured `GoogleAdsFailure` and `GoogleAdsError` details. Capture:

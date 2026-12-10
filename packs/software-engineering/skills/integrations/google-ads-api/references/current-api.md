@@ -1,6 +1,6 @@
 # Current Google Ads API
 
-Verified: 2026-10-05.
+Baseline checked: 2026-10-05. Version and lifecycle status rechecked: 2026-12-11. Other reference claims were not re-verified in that check.
 
 ## Source priority
 
@@ -14,19 +14,32 @@ Use these official sources in this order:
 
 Do not treat blog posts, generated client code from an older dependency, examples pinned to older versions, or search snippets as stronger than the current official reference.
 
-## Verified baseline
+## Version and lifecycle snapshot
 
-On 2026-10-05:
-- the latest documented major line is Google Ads API v25;
-- v25 was released on 2026-07-22;
-- v25.2 was released on 2026-09-23;
-- minor releases add fields/features without intentional breaking changes, while major versions may remove or structurally change resources, fields, services, and enums.
+On 2026-12-11, the latest documented major line is Google Ads API v26, with
+v26.3 released on 2026-12-09. The official timetable lists v26 sunset in
+November 2027 and v25 sunset in August 2027. Google recommends new integrations
+start with v26.
 
-Always confirm the currently supported versions before implementation. Code, REST paths, generated clients, field metadata, and resource schemas must agree on the same API version.
+Minor releases update their major line and share its sunset date. The API routes
+requests to the latest minor version of a major line. It does not support
+pinning a specific minor version.
+
+Confirm the current supported versions and sunset dates before implementation.
+Match code, REST paths, generated clients, field metadata, and resource schemas
+to the same major version.
+
+Official sources:
+- [Google Ads API release notes](https://developers.google.com/google-ads/api/docs/release-notes)
+- [Version sunset timetable and lifecycle rules](https://developers.google.com/google-ads/api/docs/sunset-dates)
 
 ## Version-sensitive areas
 
-Re-check these before relying on memory:
+The API version is a time-sensitive baseline, not a durable compatibility
+guarantee. Re-check it before implementation.
+
+Re-check these areas before relying on memory:
+
 - campaign types and channel subtypes;
 - bidding strategy fields and goals;
 - Performance Max, Demand Gen, App, Shopping, and asset automation features;

@@ -2,10 +2,21 @@
 
 verified_at: 2026-10-03
 
+Partial official-source check on 2026-12-11: checked the current `list_folder`
+reference and [Detecting Changes guide](https://docs.dropboxapi.com/dropbox-api/docs/detecting-changes.md) only. This did not re-verify the rest of this file or the other references; `verified_at` remains 2026-10-03.
+
 ## list_folder cursor model
 
 Use `/files/list_folder` for initial traversal and retain its cursor. Continue
 with `/files/list_folder/continue` while `has_more` is true.
+
+Dropbox states that a folder cursor can expire if unused for an extended time.
+On a `409 reset` error, start a new `/files/list_folder` traversal to obtain a
+fresh cursor. Always persist the latest cursor returned by a continuation call,
+even when it returns no entries. If you need only a starting cursor for future
+changes, `/files/list_folder/get_latest_cursor` avoids an initial traversal.
+
+See the [official Detecting Changes guide](https://docs.dropboxapi.com/dropbox-api/docs/detecting-changes.md) and the [`list_folder` API reference](https://docs.dropboxapi.com/dropbox-api/api-reference/user-endpoints/files/list-folder.md).
 
 For incremental change tracking:
 

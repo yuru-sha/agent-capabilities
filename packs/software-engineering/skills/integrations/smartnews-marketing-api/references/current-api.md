@@ -1,8 +1,11 @@
 # Current SmartNews Marketing API
 
 verified_at: 2026-10-05
-api_version: 3.0.4
+openapi_version: 3.0.8 (checked 2026-12-11)
 base_url: https://ads.smartnews.com/
+
+The 2026-12-11 check covered the official OpenAPI version and changelog only.
+It did not re-verify endpoint details across the bundled references.
 
 ## Source priority
 
@@ -18,13 +21,16 @@ returns `410 Gone`.
 v3 introduced pagination behavior for Insights and Campaign / AdGroup /
 Ad collection endpoints. Never port v2 collection assumptions into new code.
 
-## Known 2026 changes worth re-checking
+## Known 2026 changes
 
 - January: v3 released; pagination added to major list/Insights endpoints; CSV Insights supported.
 - April: Catalog and ProductSet APIs added for allowlisted developer apps.
 - May: OAuth token issuance rate limit documented; tokens remain valid for 24 hours.
 - July: v2 fully disabled.
-- September: Insights breakdown `target_ids` became optional; non-hourly maximum removed while hourly remains limited.
+- September: Insights breakdown `target_ids` became optional; non-hourly maximum removed while hourly remains limited to 5 IDs.
+- October: ProductSet creation gained the optional `return_existing_if_duplicate` parameter. When enabled and a matching product set already exists, the API returns it with status `200` instead of creating a duplicate.
+
+Source: [official Marketing API OpenAPI documentation and changelog](https://ads.smartnews.com/developers).
 
 ## Base families
 

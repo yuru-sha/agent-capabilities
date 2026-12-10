@@ -1,6 +1,6 @@
 # Observed note.com endpoint map
 
-Source: [note非公式APIを徹底調査｜2026年版エンドポイント一覧完全版](https://note.com/marie_222/n/n6a10366298b0), stated last updated 2026-09-14. This is a third-party observation, not an official API contract. Revalidate against the live UI before implementation. “Observed” does not mean supported by a consuming project or authorized for use.
+Source: [note非公式APIを徹底調査｜2026年版エンドポイント一覧完全版](https://note.com/marie_222/n/n6a10366298b0), a third-party survey last updated 2026-09-14. Its metadata was checked on 2026-12-11. The endpoint observations were not independently revalidated against note.com, so this check does not extend their freshness.
 
 ## Authentication and identity
 

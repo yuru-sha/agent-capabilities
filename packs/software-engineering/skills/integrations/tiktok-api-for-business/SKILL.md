@@ -1,6 +1,7 @@
 ---
 name: tiktok-api-for-business
 description: Use when researching, designing, implementing, or maintaining TikTok API for Business integrations across Marketing API, Business Center, Accounts API, Events API, creatives, audiences, catalogs, webhooks, and reporting in any programming language.
+disable-model-invocation: true
 ---
 
 # TikTok API for Business

@@ -1,6 +1,7 @@
 ---
 name: meta-marketing-api
 description: Use when researching, designing, implementing, or maintaining Meta Marketing API integrations for ad accounts, campaigns, ad sets, ads, creatives, audiences, conversions, and Insights/reporting in any programming language.
+disable-model-invocation: true
 ---
 
 # Meta Marketing API
@@ -28,9 +29,10 @@ old SDK behavior, or stale Ads Manager semantics.
 
 ## Freshness gate
 
-The local references record `verified_at: 2026-10-03` and use a 30-day
-freshness threshold. Before implementation, re-check official Meta developer
-documentation when verification is older than 30 days.
+The API version snapshot was checked against official Meta documentation on
+`2026-12-11`. This check did not re-verify every bundled reference claim.
+Individual references retain their existing verification dates. Re-check
+official Meta developer documentation when verification is older than 30 days.
 
 Re-check even inside 30 days when any of these are true:
 

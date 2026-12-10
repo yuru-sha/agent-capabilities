@@ -1,6 +1,7 @@
 # Current YouTube APIs
 
 verified_at: 2026-10-03
+checked_at: 2026-12-11
 freshness_days: 30
 
 ## Source priority
@@ -60,6 +61,34 @@ Inspect official client libraries/samples across languages for protocol patterns
 - live broadcast/stream polling and transitions.
 
 Extract the protocol behavior, then implement it idiomatically in the target language.
+
+## Checked current changes
+
+On 2026-12-11, the official Data API revision history documented the following
+recent changes:
+
+- Starting 2026-11-02, `videos.insert` uploads from unverified API projects are
+  no longer restricted to private visibility. If `status.privacyStatus` is
+  omitted, the upload defaults to `public`.
+- Starting 2026-11-16, public view counts and watch time include co-views across
+  long-form videos, Live, and Shorts. Live concurrent viewer counts also include
+  co-viewers.
+- The Analytics and Reporting API revision history says
+  `content_owner_active_references_a1` is replaced by
+  `content_owner_active_references_a2` and is deprecated starting 2027-01-15.
+
+The Data API revision history also documents new `posts` support for selected
+launch partners only, with broader access planned for 2027. Do not assume
+general API access to that resource.
+
+Sources:
+- [YouTube Data API revision history](https://developers.google.com/youtube/data/revision_history)
+- [YouTube Analytics and Reporting API revision history](https://developers.google.com/youtube/analytics/revision_history)
+- [YouTube Data API quota calculator](https://developers.google.com/youtube/v3/determine_quota_cost)
+- [YouTube Reporting API reports](https://developers.google.com/youtube/reporting/v1/reports)
+
+This is a targeted current-change summary, not a full re-verification of every
+API method or reference claim.
 
 ## Verified official guide set
 

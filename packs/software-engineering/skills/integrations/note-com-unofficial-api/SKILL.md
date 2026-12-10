@@ -1,6 +1,7 @@
 ---
 name: note-com-unofficial-api
 description: Use when researching, integrating, or maintaining note.com's undocumented web APIs from any project. Covers observed REST and GraphQL behavior, authentication, and safe revalidation; it is not a general private-API skill.
+disable-model-invocation: true
 ---
 
 # note.com unofficial API
@@ -25,6 +26,10 @@ their caveats before relying on an endpoint.
   identity and ownership checks, confirmation rules, secret redaction, and
   failure behavior. Request explicit scope approval before expanding the
   project's public surface.
+
+- Do not extract or decrypt cookies, tokens, or browser profile data from a
+  user's browser. Use only the consuming project's explicit, authorized
+  session source.
 
 ## Authentication
 

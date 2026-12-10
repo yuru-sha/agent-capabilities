@@ -1,6 +1,7 @@
 ---
 name: smartnews-marketing-api
 description: Use when researching, designing, implementing, or maintaining SmartNews Marketing API integrations for ad accounts, campaigns, ad groups, ads, media, targeting, audiences, catalogs, and Insights/reporting in any programming language.
+disable-model-invocation: true
 ---
 
 # SmartNews Marketing API
