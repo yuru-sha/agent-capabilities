@@ -27,6 +27,14 @@ Reports can be large.
 
 Treat download URLs as sensitive and short-lived/authorization-bound data; do not log them unnecessarily.
 
+Report dimensions such as `video_id` or `channel_id` can be empty to preserve
+aggregate metrics for deleted resources or channel-level events; do not reject
+those rows or infer that they represent a known resource. The December 2026
+[revision history](https://developers.google.com/youtube/analytics/revision_history)
+also documents traffic source type `34` for Creator Commentary / "Watch With"
+streams and referring video IDs in `traffic_source_detail` for types `32` and
+`34`. Preserve unknown dimension values as the schema evolves.
+
 ## Historical data
 
 Current documentation describes historical report generation when a new job is created, including a bounded period before job creation. Verify the current retention/window rather than hard-coding it.

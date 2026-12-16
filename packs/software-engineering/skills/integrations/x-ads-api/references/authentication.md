@@ -9,7 +9,7 @@ the user's access token as `Authorization: Bearer <access_token>` over HTTPS
 to `https://ads-api.x.com`. Verify Ads API approval, the user's account access,
 and the required `ads.read` and/or `ads.write` scopes for the operation.
 
-- Apps created on or after 2026-12-01 cannot use OAuth 1.0a.
+- OAuth 1.0a is disabled for newly created apps.
 - Existing apps with OAuth 1.0a enabled can continue using it until 2027-03-31;
   complete token exchange before that date.
 - OAuth 1.0a retirement date rechecked 2026-12-11. Other authentication details
@@ -63,6 +63,14 @@ Use POST `https://api.x.com/2/oauth2/token` with the documented token-exchange
 grant, subject token/type and token secret; use the documented OAuth 2.0
 client authentication method. Verify returned scopes, including Ads scopes,
 before cutover; obtain user authorization if required permissions are absent.
+
+An exchange grants only scopes derived from the original authorization; it
+always includes `offline.access`. Exchanging the same legacy token again
+invalidates the previously issued OAuth 2.0 pair. Serialize exchanges,
+refreshes, and reauthorization handling for the same app/user, and atomically
+store the latest pair before allowing other workers to use it. Before retirement,
+a valid legacy token can be exchanged again to recover a lost or expired refresh
+token; after retirement the user must authorize again.
 
 Run a resumable, rate-limited exchange with per-user exclusion and outcome
 tracking. Test internal accounts first, then migrate in batches. Retain

@@ -2,6 +2,11 @@
 
 Source: [note非公式APIを徹底調査｜2026年版エンドポイント一覧完全版](https://note.com/marie_222/n/n6a10366298b0), a third-party survey last updated 2026-09-14. Its metadata was checked on 2026-12-11. The endpoint observations were not independently revalidated against note.com, so this check does not extend their freshness.
 
+note also offers an [official API for eligible note pro integrations](https://note.jp/n/n6e16e4dc9e26)
+and a separate [note pro MCP beta](https://note.jp/n/n539d0c85619a).
+The routes below are survey observations of undocumented web APIs, not the
+official API or MCP contract.
+
 ## Authentication and identity
 
 | Method and path | Observed purpose and caveats |

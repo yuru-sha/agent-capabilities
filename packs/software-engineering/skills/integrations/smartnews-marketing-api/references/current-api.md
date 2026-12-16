@@ -1,11 +1,12 @@
 # Current SmartNews Marketing API
 
 verified_at: 2026-10-05
-openapi_version: 3.0.8 (checked 2026-12-11)
+openapi_version: 3.0.8 (checked 2026-12-16)
 base_url: https://ads.smartnews.com/
 
-The 2026-12-11 check covered the official OpenAPI version and changelog only.
-It did not re-verify endpoint details across the bundled references.
+The 2026-12-16 check covered the official version, changelog, and simultaneous
+update limitation. It did not re-verify all endpoint details across the bundled
+references.
 
 ## Source priority
 

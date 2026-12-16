@@ -109,8 +109,9 @@ External Skill installation uses the `skills` CLI maintained in
 `note-com-unofficial-api` records observed note.com REST v1/v2/v3 and GraphQL
 behavior, including authentication, article/search/creator/archive/hashtag
 reads, and write-safety caveats. Its endpoint catalog is based on the linked
-third-party survey and must be revalidated before implementation. It does not
-add runtime code or authorize an integrating project's API operations.
+third-party survey and must be revalidated before implementation. Consider
+note's official API or note pro MCP when they support the intended use. This
+Skill does not add runtime code or authorize an integrating project's API operations.
 
 The `x-api` Profile installs X-maintained general API guidance from
 `https://docs.x.com` as an external Skill, without increasing the bundled Skill

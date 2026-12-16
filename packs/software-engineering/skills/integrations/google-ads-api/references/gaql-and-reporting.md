@@ -76,3 +76,9 @@ Bound concurrency to quota and service limits, and keep customer identity attach
 ## Zero rows and segmentation
 
 Adding segments can change row cardinality and metric interpretation. Zero-metric behavior and incompatible segmentation can also affect results. Treat a changed GAQL shape as a different report contract, not a cosmetic modification.
+
+For Partner Match user-list reports, Google attributes an impression and its
+media cost to every matching list. Summing list-level metrics can therefore
+double-count impressions and cost; do not treat the sum as an account total.
+The v26.3 release notes describe the available fields and date coverage:
+https://developers.google.com/google-ads/api/docs/release-notes#v26-3-2026-12-09

@@ -34,6 +34,10 @@ Preserve useful server metadata such as:
 Treat tagged metadata variants explicitly; a folder and file do not have the
 same fields.
 
+`client_modified` is client-supplied and unverified; use it for display rather
+than change detection. Use the opaque `rev` for file revision changes.
+See the [file metadata reference](https://docs.dropboxapi.com/dropbox-api/api-reference/user-endpoints/files/list-folder-continue.md).
+
 ## CRUD semantics
 
 For create/copy/move/delete operations:

@@ -12,9 +12,12 @@ with `/files/list_folder/continue` while `has_more` is true.
 
 Dropbox states that a folder cursor can expire if unused for an extended time.
 On a `409 reset` error, start a new `/files/list_folder` traversal to obtain a
-fresh cursor. Always persist the latest cursor returned by a continuation call,
-even when it returns no entries. If you need only a starting cursor for future
-changes, `/files/list_folder/get_latest_cursor` avoids an initial traversal.
+fresh cursor. Reconcile the completed new traversal with locally stored state,
+including entries removed while the old cursor was invalid. A `409 path` can
+instead indicate that the folder was deleted; handle it separately. Always
+persist the latest cursor returned by a continuation call, even when it returns
+no entries. If you need only a starting cursor for future changes,
+`/files/list_folder/get_latest_cursor` avoids an initial traversal.
 
 See the [official Detecting Changes guide](https://docs.dropboxapi.com/dropbox-api/docs/detecting-changes.md) and the [`list_folder` API reference](https://docs.dropboxapi.com/dropbox-api/api-reference/user-endpoints/files/list-folder.md).
 
@@ -27,6 +30,15 @@ For incremental change tracking:
 5. persist the new cursor.
 
 Treat cursors as opaque. Never parse or manufacture them.
+
+Folder cursors track file changes, not sharing-setting changes or other metadata
+changes. A continuation also does not report path changes that only alter case.
+Use the appropriate sharing APIs or team event mechanisms when those changes
+matter; do not treat an unchanged folder cursor as proof that permissions are
+unchanged. For interactive change detection use `list_folder/longpoll`, and for
+background notifications consider webhooks followed by cursor continuation.
+See the [Detecting Changes guide](https://docs.dropboxapi.com/dropbox-api/docs/detecting-changes.md)
+and [`list_folder/continue` reference](https://docs.dropboxapi.com/dropbox-api/api-reference/user-endpoints/files/list-folder-continue.md).
 
 ## Processing guarantee
 

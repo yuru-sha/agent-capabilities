@@ -14,10 +14,25 @@ General policy:
   re-authenticate or surface the authorization failure.
 - 403: policy/permission/plan/restriction; inspect details, do not blind-retry.
 - 409: endpoint-specific conflict; branch on the typed/tagged error.
+- 422: inspect the endpoint or header-specific error; for example, an invalid
+  `Dropbox-API-Path-Root` returns a PathRootError. Resolve root context before retrying.
 - 429: rate limit or excessive parallel writes; honor Retry-After when present.
 - 5xx: transient Dropbox-side failure may be retryable with bounded backoff.
 
 Always confirm current endpoint-specific errors in the HTTP reference.
+
+See the [`list_folder/continue` reference](https://docs.dropboxapi.com/dropbox-api/api-reference/user-endpoints/files/list-folder-continue.md)
+for its Path-Root and endpoint-specific error examples.
+
+## TLS compatibility
+
+Dropbox announced a root certificate change starting on or after January 1,
+2026. Check SDK and custom certificate-pinning compatibility rather than
+disabling TLS verification. Its [official guidance](https://dropbox.tech/developers/api-server-certificate-changes)
+identifies Java SDK 7.0.0+, Python SDK 12.0.2+, and .NET SDK 7.0.0+ as
+compatible; older .NET SDKs are affected only when using
+`DropboxCertHelper.InitializeCertPinning()`. Check current SDK releases and
+third-party libraries separately.
 
 ## Retry policy
 
