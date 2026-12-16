@@ -36,9 +36,10 @@ Official guidance currently calls out 500, 502, 503, and 504 as resumable-upload
 
 ## Metadata and publication
 
-Set `status.privacyStatus` explicitly on every upload. The current
-`videos.insert` reference says omission defaults to `public`, including for
-uploads from unverified API projects. Do not rely on that default.
+Set `status.privacyStatus` explicitly on every upload. The `videos.insert`
+reference says omission defaults to `public`, including for unverified API
+projects, but the revision history notes that some uploads may default to
+`private` based on creator account settings. Do not rely on either default.
 
 The current API revision history also says
 `paidProductPlacementDetails.hasPaidProductPlacement` no longer defaults to
@@ -66,6 +67,12 @@ Scheduled publication has eligibility and field constraints; confirm the current
 Thumbnail, caption, playlist insertion, comment settings, or other follow-up steps are separate API operations.
 
 Model them as independent steps with their own retry/result state instead of treating "video bytes uploaded" as proof the entire publishing workflow completed.
+
+For Shorts, wait until `processingDetails.processingStatus` is `succeeded`
+before calling `thumbnails.set`; an earlier call may not apply the thumbnail.
+The method requires a binary media upload, not a JSON thumbnail body. Check the
+[current method reference](https://developers.google.com/youtube/data/reference/rest/v3/thumbnails/set)
+for size limits, including the separate Movies-category limit.
 
 ## Upload verification
 

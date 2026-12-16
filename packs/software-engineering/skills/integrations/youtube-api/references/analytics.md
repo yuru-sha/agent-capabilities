@@ -29,6 +29,11 @@ Treat the valid combinations of metrics, dimensions, and filters as a schema tha
 
 Do not invent a metric/dimension combination because each name exists independently.
 
+The December 2026 revision documents `SHORTS_CONTENT_LINKS` as an
+`insightTrafficSourceType` value. Preserve unknown dimension values rather than
+discarding their rows; check the [revision history](https://developers.google.com/youtube/analytics/revision_history)
+and current dimension reference when categorizing traffic.
+
 ## Example intent translation
 
 Intent: "top videos by views for the last 30 days"
@@ -54,7 +59,10 @@ Analytics groups can aggregate supported resource IDs. Use them when they materi
 
 ## Date/data availability
 
-Recent days may be incomplete or omitted depending on the report. Do not interpret absent recent rows as zero without checking the report semantics.
+Analytics data typically has 48–72 hours of processing latency. The requested
+`endDate` is effectively limited to the last day for which all metrics in the
+query are available. Do not interpret absent recent rows as zero. See the
+[data model](https://developers.google.com/youtube/analytics/data_model).
 
 Preserve "no row", zero, null, and unavailable/deprecated metric states distinctly.
 

@@ -13,6 +13,22 @@ contract. The endpoint details are based on a third-party survey last updated
 [references/endpoints.md](references/endpoints.md) for the observed routes and
 their caveats before relying on an endpoint.
 
+## Official alternatives
+
+Before choosing an undocumented route, check whether an authorized official
+integration meets the task. note's [official API announcement](https://note.jp/n/n6e16e4dc9e26)
+describes article creation and management for note pro companies through
+supported services, with API access offered to contracted solution partners.
+Available features depend on the service; contact note for API specifications
+and access.
+
+The [note pro MCP beta](https://note.jp/n/n539d0c85619a) supports eligible
+note pro users with article drafts, magazine management, and analytics, subject
+to account permissions and supported AI tools. It does not support paid articles
+or paid magazines. Check current eligibility and capabilities before use.
+Neither official offering establishes a contract for the unofficial endpoints
+in this Skill.
+
 ## Operating assumptions
 
 - Treat the APIs as unstable and intended only for low-frequency personal use,

@@ -44,6 +44,14 @@ Dynamic creative, Advantage-family creative, catalog creative, flexible formats,
 and placement customization evolve frequently. Resolve the current supported
 creative object and constraints from official docs before implementation.
 
+In v27.0+, when `product_extensions` is omitted, Meta may enable it for a
+high-confidence catalog product-set match. The setting remains on the creative
+when reused. If this is not intended, explicitly set
+`degrees_of_freedom_spec.creative_features_spec.product_extensions.enroll_status`
+to `OPT_OUT`. The catalog-suggestions preview can help inspect the product set
+before creative creation. See the
+[v27.0 changelog](https://developers.facebook.com/documentation/ads-commerce/marketing-api/marketing-api-changelog/version27.0).
+
 ## Preview and review
 
 Use current preview/rendering APIs where available before activation.

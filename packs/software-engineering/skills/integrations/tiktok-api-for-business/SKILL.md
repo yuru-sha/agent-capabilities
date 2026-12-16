@@ -11,7 +11,7 @@ Use this Skill to translate TikTok advertising, business-account, measurement, a
 ## Core principles
 
 - Use current official TikTok API for Business documentation as the primary source of truth.
-- Treat API versioning as active compatibility work. TikTok's v2.0 documentation is incremental: some unchanged endpoints may only require a version-path update and therefore may not appear in the v2.0 reference.
+- Treat API versioning as active compatibility work. TikTok's v2.0 Marketing API guides cover only selected categories with new or significantly revised guidance; verify each endpoint's version-specific contract and migration requirements rather than inferring them from the guide index.
 - Do not assume remembered fields, enums, objectives, optimization goals, placements, metrics, identities, creative constraints, or access requirements are current.
 - Separate product families and authorization boundaries before choosing endpoints.
 - Model advertiser, campaign, ad group, ad, identity, creative asset, audience, catalog/store, Business Center, account, and event-source dependencies explicitly.
@@ -25,7 +25,7 @@ Use this Skill to translate TikTok advertising, business-account, measurement, a
 
 ## Freshness gate
 
-The bundled references were verified against official TikTok API for Business documentation on `2026-10-05`.
+The bundled references were verified against official TikTok API for Business documentation on `2026-10-05`. Later targeted checks are dated separately in the affected references; they do not re-verify every bundled claim.
 
 Re-check the official documentation before implementation when:
 

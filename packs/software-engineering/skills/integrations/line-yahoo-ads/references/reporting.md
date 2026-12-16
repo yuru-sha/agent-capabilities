@@ -33,6 +33,13 @@ When comparing periods across the 2026 LINE/Yahoo unification:
 
 For large downloads, stream/process incrementally where practical and retain the original export plus report-definition metadata.
 
+LINEヤフー plans to end Shift_JIS downloads from Search Ads and Search Ads
+(Shopping) management-tool list screens around late January 2027. This is a
+planned change, not a blanket statement about every report export; confirm the
+current schedule and use a supported encoding such as UTF-8 for affected
+downloads.
+https://www.lycbiz.com/jp/news/ly-ads/20261210/
+
 Primary sources:
 - https://www.lycbiz.com/jp/column/ly-ads/technique/performance_report/
 - https://www.lycbiz.com/jp/manual/line-ads/other_003/

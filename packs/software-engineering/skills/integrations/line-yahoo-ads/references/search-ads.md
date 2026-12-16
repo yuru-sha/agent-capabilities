@@ -18,6 +18,13 @@ Use Search Ads for text ads triggered by user search queries on Yahoo! JAPAN sea
 
 The current LINEヤフー guide describes the practical setup flow as campaign -> ad group -> keywords -> ad creation, followed by funding/review steps before delivery.
 
+Since 2026-12-15, Search Ads supports the shared measurement tag and the new
+Conversion API. Search uses data sent through this API for conversion
+measurement, not audience-list accumulation. Check the Search-specific
+required parameters and migration guidance before changing an existing setup;
+the older tags and Conversion API remain available.
+https://www.lycbiz.com/jp/news/ly-ads/20261208/
+
 ## Safety
 
 - Keep naming stable enough to reconcile UI objects with reports and bulk sheets.

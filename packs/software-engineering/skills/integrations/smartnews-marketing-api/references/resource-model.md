@@ -29,12 +29,15 @@ SmartNews rejects certain simultaneous writes with `409 Conflict`.
 
 Do not concurrently create/update/delete:
 
-- multiple children sharing the same parent;
+- multiple descendants of the same campaign, including ads in different ad groups;
 - a parent and one of its children;
 - related Campaign / AdGroup / Ad objects whose operations overlap before the prior response completes.
 
-Use a per-parent serialization key or dependency queue. Parallelism is still
-reasonable across independent parent branches when the API contract permits it.
+Serialize mutations by campaign, including the campaign itself and all of its
+ad groups and ads. Account for the documented shared-parent limitation when
+creating campaigns too. Do not use only an ad-group key: SmartNews explicitly
+prohibits simultaneous writes to ads sharing a campaign.
+See [Simultaneous Update Operation Limitation](https://ads.smartnews.com/developers).
 
 ## Safe lifecycle behavior
 

@@ -69,7 +69,8 @@ recent changes:
 
 - Starting 2026-11-02, `videos.insert` uploads from unverified API projects are
   no longer restricted to private visibility. If `status.privacyStatus` is
-  omitted, the upload defaults to `public`.
+  omitted, the upload defaults to `public`, although some uploads may default
+  to `private` based on creator account settings.
 - Starting 2026-11-16, public view counts and watch time include co-views across
   long-form videos, Live, and Shorts. Live concurrent viewer counts also include
   co-viewers.

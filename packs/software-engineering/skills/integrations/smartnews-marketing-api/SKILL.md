@@ -16,7 +16,7 @@ Use this Skill to translate SmartNews Ads management and reporting intent into a
 - Reuse an access token for its validity period instead of generating one per request.
 - Never log client secrets, access tokens, customer identifiers, or uploaded audience data.
 - Do not assume list endpoints return complete collections in one response.
-- Serialize related Campaign / AdGroup / Ad mutations when they share a parent or involve a parent and child; otherwise SmartNews may return `409 Conflict`.
+- Serialize related Campaign / AdGroup / Ad mutations across the shared campaign, including ads in different ad groups; otherwise SmartNews may return `409 Conflict`.
 - Prefer the smallest safe mutation and verify resulting state with follow-up reads.
 - Stream uploads and large CSV/JSON report exports; do not require whole-file buffering.
 

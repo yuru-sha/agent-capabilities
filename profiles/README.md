@@ -81,9 +81,10 @@ operational safety. Compose it with a language, database, OpenAPI, or `terraform
 language's docstrings, examples, CLI help, and toolchain support.
 
 The `note-com` Profile installs the `note-com-unofficial-api` Skill for
-projects that interact with note.com's undocumented web APIs. Select it only
-for note.com integrations; it does not add runtime code or authorize API
-operations. The consuming project retains its own API and write boundaries.
+projects that interact with note.com's undocumented web APIs. Consider note's
+official API or note pro MCP when they support the intended use. Select this
+Profile only for note.com integrations; it does not add runtime code or
+authorize API operations. The consuming project retains its own API and write boundaries.
 Compose it with the project's language or database Profile as needed:
 
 ```yaml
