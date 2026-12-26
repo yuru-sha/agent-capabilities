@@ -23,6 +23,7 @@ Use single-resource GET/PATCH/DELETE forms from the current OpenAPI contract.
 ## Insights
 
 - `GET /api/ma/v3/ad_accounts/{ad_account_id}/insights/{layer}`
+- `GET /api/ma/v3/ad_accounts/{ad_account_id}/aggregated_insights/{layer}`
 
 Layers cover Campaign / AdGroup / Ad reporting.
 

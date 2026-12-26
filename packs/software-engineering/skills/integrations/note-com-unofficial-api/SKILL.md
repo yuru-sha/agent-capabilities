@@ -23,10 +23,12 @@ Available features depend on the service; contact note for API specifications
 and access.
 
 The [note pro MCP beta](https://note.jp/n/n539d0c85619a) supports eligible
-note pro users with article drafts, magazine management, and analytics, subject
-to account permissions and supported AI tools. It does not support paid articles
-or paid magazines. Check current eligibility and capabilities before use.
-Neither official offering establishes a contract for the unofficial endpoints
+note pro users with article creation, editing and publication, magazine
+management, analytics, and some membership operations, subject to account
+permissions and supported AI tools. It does not support paid articles or paid
+magazines. Check the [official feature and permission guide](https://www.help-note.com/hc/ja/articles/64646253523609)
+for current eligibility, limitations, confirmation requirements, and prohibited
+uses. Neither official offering establishes a contract for the unofficial endpoints
 in this Skill.
 
 ## Operating assumptions

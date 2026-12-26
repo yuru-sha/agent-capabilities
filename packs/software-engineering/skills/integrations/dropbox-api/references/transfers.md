@@ -14,10 +14,10 @@ Never make the implementation depend on a remembered size threshold. Verify it.
 
 ## Upload sessions
 
-The protocol is:
+The default sequential protocol is:
 
-1. start an upload session;
-2. append one or more chunks with the exact committed offset;
+1. start an upload session, optionally sending initial data;
+2. append further chunks in order at the correct offset as needed;
 3. finish the session with the final cursor and commit info.
 
 Implementation requirements:
@@ -30,6 +30,16 @@ Implementation requirements:
 - persist resumable state only if the product actually supports cross-process resume;
 - avoid concurrent appends to one session unless the current documented mode explicitly supports the intended behavior;
 - use batch-finish APIs when many completed sessions can be committed together and the current API supports it.
+
+Dropbox also supports a `concurrent` session type. Start and finish requests
+must contain no file data; send data through append requests instead. Each
+append's data length must be a multiple of 4,194,304 bytes, except a final
+append with `close=true`, which may contain the remainder. Complete all appends
+before finishing. The current reference limits each request to 150 MiB and a
+session to seven days; a session used after that expires with `not_found`.
+Re-check current limits and mode-specific rules in the
+[upload-session reference](https://docs.dropboxapi.com/dropbox-api/api-reference/user-endpoints/files/upload-session-start).
+This is a partial check, not a re-verification of the full reference.
 
 ## Ambiguous upload failure
 

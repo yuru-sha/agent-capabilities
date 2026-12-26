@@ -29,10 +29,11 @@ old SDK behavior, or stale Ads Manager semantics.
 
 ## Freshness gate
 
-The API version snapshot was checked against official Meta documentation on
-`2026-12-11`. This check did not re-verify every bundled reference claim.
-Individual references retain their existing verification dates. Re-check
-official Meta developer documentation when verification is older than 30 days.
+The version and lifecycle snapshot was checked against official Meta
+documentation on `2026-12-27`. This check did not re-verify every bundled
+reference claim. Individual references retain their existing verification dates.
+Re-check official Meta developer documentation when verification is older than
+30 days.
 
 Re-check even inside 30 days when any of these are true:
 

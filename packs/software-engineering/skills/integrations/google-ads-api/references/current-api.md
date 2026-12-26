@@ -17,9 +17,9 @@ Do not treat blog posts, generated client code from an older dependency, example
 ## Version and lifecycle snapshot
 
 On 2026-12-11, the latest documented major line is Google Ads API v26, with
-v26.3 released on 2026-12-09. The official timetable lists v26 sunset in
-November 2027 and v25 sunset in August 2027. Google recommends new integrations
-start with v26.
+v26.3 released on 2026-12-09. The official timetable lists tentative sunsets
+of November 2027 for v26 and August 2027 for v25; these month-level dates
+may change. Google recommends new integrations start with v26.
 
 Minor releases update their major line and share its sunset date. The API routes
 requests to the latest minor version of a major line. It does not support

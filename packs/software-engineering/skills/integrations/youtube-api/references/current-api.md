@@ -82,6 +82,12 @@ The Data API revision history also documents new `posts` support for selected
 launch partners only, with broader access planned for 2027. Do not assume
 general API access to that resource.
 
+On 2026-12-27, the Data API revision history and `posts` reference were
+rechecked: `posts.list` can return lifetime `statistics.impressionCount` only
+when authorized by the post owner or an authorized channel delegate. The
+resource remains limited to approved pilot projects. See the
+[posts reference](https://developers.google.com/youtube/data/reference/rest/v3/posts).
+
 Sources:
 - [YouTube Data API revision history](https://developers.google.com/youtube/data/revision_history)
 - [YouTube Analytics and Reporting API revision history](https://developers.google.com/youtube/analytics/revision_history)

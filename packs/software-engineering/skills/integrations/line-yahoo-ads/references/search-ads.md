@@ -25,6 +25,18 @@ required parameters and migration guidance before changing an existing setup;
 the older tags and Conversion API remain available.
 https://www.lycbiz.com/jp/news/ly-ads/20261208/
 
+For Search Ads (Shopping), the search-linked Shopping product supports
+ad-group-level geographic targeting by prefecture, municipality/county, or
+ward as of 2026-12-16. Radius targeting is not supported; location bid
+adjustments do not apply when the campaign uses automatic bidding.
+https://www.lycbiz.com/jp/news/ly-ads/20261202-01/
+
+For that Shopping product, `{device}` now returns `SMARTPHONE`, `TABLET`, or
+`DESKTOP` instead of `m`, `t`, or `c`; `{account}` was added. Account for this
+2026-12-16 change in tracking and historical interpretation rather than
+assuming it applies to every Search Ads product.
+https://www.lycbiz.com/jp/news/ly-ads/20261118/
+
 ## Safety
 
 - Keep naming stable enough to reconcile UI objects with reports and bulk sheets.

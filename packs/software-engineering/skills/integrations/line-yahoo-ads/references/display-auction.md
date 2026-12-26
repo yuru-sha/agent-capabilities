@@ -26,6 +26,12 @@ Current LINE Ads manuals describe:
 - review/policy requirements;
 - initial status.
 
+For chat-directed ads, the Business Manager and LINE Official Account must be
+verified and connected to the display ad account. Create an automated response
+scenario, then use a chat-directed responsive ad in a chat-directed or
+friend-addition campaign. Scenario messages are subject to ad review.
+https://www.lycbiz.com/jp/news/ly-ads/20261111-02/
+
 ## Current-platform caution
 
 Some indexed manuals still carry the "LINE広告" title. Use them only to interpret behavior that remains in LINEヤフー広告, after checking current product notices and the management UI. The separate LINE Ads service stopped delivery in Japan on 2026-10-26, including API creation and editing. Do not use its legacy tools or API to manage current campaigns.

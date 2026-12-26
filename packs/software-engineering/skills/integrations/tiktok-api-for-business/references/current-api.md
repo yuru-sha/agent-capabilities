@@ -23,6 +23,18 @@ Lead Generation objectives. Migrate affected flows to Upgraded Smart+ APIs. See 
 [Marketing API overview](https://business-api.tiktok.com/portal/docs/marketing-api/v2.0)
 and the [official changelog](https://business-api.tiktok.com/portal/docs/changelog/v2.0).
 
+Targeted check on 2026-12-27: TikTok publishes a separate
+[v1.3 breaking-changes and deprecation timeline](https://business-api.tiktok.com/portal/docs/breaking-changes-and-deprecation-timeline/v1.3)
+covering upcoming and effective changes. Consult it and the
+[v1.3 What's New page](https://business-api.tiktok.com/portal/docs/whats-new/v1.3)
+in addition to the v2.0 changelog; neither version's changelog is a complete
+substitute for the other. This check does not re-verify all bundled claims.
+
+The same timeline states that the sandbox environment and its accounts were
+deprecated on 2026-12-01. TikTok directs developers to create dedicated test
+accounts in the production environment instead; treat these as real accounts
+and avoid unintended delivery or spending.
+
 Primary documentation:
 - https://business-api.tiktok.com/portal/docs/api-reference/v2.0
 - https://business-api.tiktok.com/portal/docs/changelog/v2.0
