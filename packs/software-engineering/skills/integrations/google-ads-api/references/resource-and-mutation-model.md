@@ -67,4 +67,13 @@ For campaign/ad creation:
 - verify budget, bidding, targeting, schedules, URLs, tracking, creatives/assets, conversion goals, and policy/review readiness before enabling;
 - confirm both object status and relevant parent status.
 
+For new Demand Gen video responsive ads created in v26, the
+`OVERLAY_TEXT_ON_VIDEOS` ad-level asset automation defaults to `OPTED_IN`;
+earlier versions default to `OPTED_OUT` for new ads and return `UNKNOWN` for
+this type when queried. Check the intended creative treatment and configure
+`ad_group_ad_asset_automation_settings` accordingly instead of assuming
+version-independent defaults.
+[Release notes](https://developers.google.com/google-ads/api/docs/release-notes#v26-2-2026-11-11)
+and [asset automation settings](https://developers.google.com/google-ads/api/docs/assets/asset-automation-settings).
+
 A successful mutate response does not mean the ad is approved or delivering.

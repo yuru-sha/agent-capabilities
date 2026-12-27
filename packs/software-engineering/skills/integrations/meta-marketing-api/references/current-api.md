@@ -1,7 +1,7 @@
 # Current Meta Marketing API reference
 
 verified_at: 2026-10-03
-version_status_checked_at: 2026-12-11
+version_status_checked_at: 2026-12-27
 freshness_threshold_days: 30
 verified_current_graph_api_version: v27.0
 verified_current_marketing_api_version: v27.0
@@ -17,10 +17,18 @@ Use sources in this order:
 5. Meta developer blog posts as release context.
 6. Community implementations only as corroborating evidence.
 
-The current version snapshot was checked on 2026-12-11. Meta documentation
+The version and lifecycle snapshot was checked on 2026-12-27. Meta documentation
 lists Graph API v27.0 and Marketing API v27.0, both released on 2026-11-04.
-Version status was checked only; other reference claims retain their existing
-verification dates.
+Other reference claims retain their existing verification dates.
+
+The two APIs have separate lifetimes even for the same version number. For
+example, the [Marketing API version history](https://developers.facebook.com/documentation/ads-commerce/marketing-api/marketing-api-changelog/versions)
+lists v25.0 expiration as 2027-02-23, while the Graph API changelog lists
+Graph API v25.0 available until 2028-07-29. Marketing v24.0 expired on
+2026-11-10 according to its version history, although Graph v24.0 remains
+available until 2028-02-18. The Graph changelog's embedded Marketing table
+differs for v24 and v25; use the dedicated Marketing history for Marketing
+expiry and re-check both sources before migration.
 
 Marketing API v27.0 deprecates the Catalog Batch API in favor of the Catalog
 Items Batch API. For eligible ad sets, omitting
@@ -45,8 +53,13 @@ Typical base URL:
 
 `https://graph.facebook.com/v{VERSION}`
 
-Version every production request explicitly unless current official guidance for
-the specific flow says otherwise. Do not rely on an unversioned default.
+Explicitly version every Marketing API request: unversioned Marketing API
+calls fail. An expired Marketing version may fail or, for eligible unaffected
+endpoints, auto-upgrade to the next available version. Do not rely on
+auto-upgrade; check the affected-endpoint changelog, monitor
+`X-Ad-Api-Version-Warning`, and migrate before expiration. Meta documents an
+app setting to disable auto-upgrade in its
+[versioning guide](https://developers.facebook.com/documentation/ads-commerce/marketing-api/overview/versioning).
 
 Treat these as independently changeable contracts:
 

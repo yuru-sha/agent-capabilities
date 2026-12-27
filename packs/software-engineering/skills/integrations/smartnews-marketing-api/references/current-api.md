@@ -1,12 +1,12 @@
 # Current SmartNews Marketing API
 
 verified_at: 2026-10-05
-openapi_version: 3.0.8 (checked 2026-12-16)
+openapi_version: 3.0.9 (checked 2026-12-27)
 base_url: https://ads.smartnews.com/
 
-The 2026-12-16 check covered the official version, changelog, and simultaneous
-update limitation. It did not re-verify all endpoint details across the bundled
-references.
+The 2026-12-27 check covered the official version, changelog, and Insights and
+Aggregated Insights date parameters. It did not re-verify all endpoint details
+across the bundled references.
 
 ## Source priority
 
@@ -30,6 +30,7 @@ Ad collection endpoints. Never port v2 collection assumptions into new code.
 - July: v2 fully disabled.
 - September: Insights breakdown `target_ids` became optional; non-hourly maximum removed while hourly remains limited to 5 IDs.
 - October: ProductSet creation gained the optional `return_existing_if_duplicate` parameter. When enabled and a matching product set already exists, the API returns it with status `200` instead of creating a duplicate.
+- December: Insights and Aggregated Insights accept `yyyy-MM-dd` dates interpreted in the ad account timezone, inclusive at both ends; `since` and `until` must use the same format. Existing UTC ISO 8601 date-time requests remain supported.
 
 Source: [official Marketing API OpenAPI documentation and changelog](https://ads.smartnews.com/developers).
 

@@ -31,6 +31,23 @@ When comparing periods across the 2026 LINE/Yahoo unification:
 - note discontinued placements and metric-definition changes;
 - do not fill missing historical dimensions with zero.
 
+Search Ads plans to replace the ad asset statistics breakdown "click type"
+with "click target" on 2027-01-27, subject to schedule changes. Historical
+statistics will also be viewable under the new categories, but their
+definitions differ; do not directly compare old and new breakdown values.
+This affects the asset association list and asset reports in the specified
+management tools, not every Search report.
+https://www.lycbiz.com/jp/news/ly-ads/20261216/
+
+On the same scheduled date, all public Search Ads API versions will change
+`ReportDefinitionService` for `ACCOUNT_ASSET`, `CAMPAIGN_ASSET`, and
+`ADGROUP_ASSET`. For these report types, `getReportFields` will return
+`CLICK_TARGET` instead of `CLICK_TYPE`, and `add` will reject `CLICK_TYPE`
+in `fields[]`. Discover the supported fields for each report type before
+building the report definition; do not replace `CLICK_TYPE` globally or
+combine the old and new breakdowns into a single historical series.
+https://ads-developers.yahoo.co.jp/ja/ads-api/announcement/261216.html
+
 For large downloads, stream/process incrementally where practical and retain the original export plus report-definition metadata.
 
 LINEヤフー plans to end Shift_JIS downloads from Search Ads and Search Ads

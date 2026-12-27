@@ -23,7 +23,8 @@ Use this Skill to translate SmartNews Ads management and reporting intent into a
 ## Freshness gate
 
 The bundled references were verified against SmartNews Marketing API **3.0.4** on
-`2026-10-05`. Re-check the official docs before implementation when:
+`2026-10-05`; the later version and reporting-date check is documented in
+[references/current-api.md](references/current-api.md). Re-check the official docs before implementation when:
 
 - 30 days have passed;
 - the published API version or changelog changed;
