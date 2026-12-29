@@ -67,6 +67,18 @@ For campaign/ad creation:
 - verify budget, bidding, targeting, schedules, URLs, tracking, creatives/assets, conversion goals, and policy/review readiness before enabling;
 - confirm both object status and relevant parent status.
 
+Starting in January 2027, Search campaigns (including AI Max for Search)
+reject creation or updates of campaign-level `CampaignCriterion.language`
+with `ContextError.OPERATION_NOT_PERMITTED_FOR_CONTEXT`. Omit these operations
+from Search mutation plans to avoid invalidating otherwise valid atomic
+requests. Existing Search language criteria remain queryable and removable
+via `CampaignCriterionService`, but no longer control serving; removal is
+optional. Search ad serving determines language automatically from creatives,
+landing pages, and user preferences. Performance Max still supports manual
+language criteria for non-Search channels; do not remove them globally.
+[Feature deprecations](https://developers.google.com/google-ads/api/docs/deprecations)
+and [language targeting criteria](https://developers.google.com/google-ads/api/docs/targeting/criteria#language_targeting_criteria).
+
 For new Demand Gen video responsive ads created in v26, the
 `OVERLAY_TEXT_ON_VIDEOS` ad-level asset automation defaults to `OPTED_IN`;
 earlier versions default to `OPTED_OUT` for new ads and return `UNKNOWN` for
