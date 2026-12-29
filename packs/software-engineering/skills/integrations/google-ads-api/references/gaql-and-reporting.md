@@ -65,6 +65,31 @@ Persist enough metadata to reproduce the report.
 
 Dates and daily segmentation follow Google Ads account/report semantics, not necessarily the executor's local timezone. Record the account timezone when daily boundaries matter.
 
+## Historical lookback limits
+
+As of 2026-12-29, Google Ads reporting supports up to 37 months for daily,
+weekly, or hourly detail (`segments.date`, `segments.week`, `segments.hour`),
+including queries with sub-month date filters. Monthly, quarterly, yearly,
+and unsegmented reports can look back up to 11 years. For dates beyond the
+37-month window, select a supported coarse segment or no date segment and
+use whole-month date bounds or filters on `segments.month`,
+`segments.quarter`, or `segments.year`.
+
+Plan backfills in the serving account's timezone (`customer.time_zone`).
+Split a range that crosses the limit: retrieve the eligible detailed period
+and mark older detail unavailable unless already archived. Fetch older whole
+months at coarser granularity only if the requested report permits this; do
+not silently expand a partial month, fabricate daily rows from monthly totals,
+or double-count overlapping periods. Preserve the granularity in the output
+contract. In v24 and later, unsupported date granularity returns
+`DateRangeError.REQUESTED_DATE_GRANULARITY_NOT_SUPPORTED`; this is not a
+transient error. In v23 it was reported as `DateRangeError.UNKNOWN`, which is
+not by itself proof that the request exceeded the lookback limit.
+
+[Official date range and lookback guidance](https://developers.google.com/google-ads/api/docs/query/date-ranges#historical-lookback-limits)
+
+## Monetary fields
+
 Many monetary fields are expressed in micros. Preserve integer micros during computation where possible and convert for presentation only with an explicit currency.
 
 ## Multi-account reporting
