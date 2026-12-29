@@ -13,7 +13,7 @@ Use this Skill to design and operate language-independent Google Ads API integra
 - Treat official Google Ads API documentation, reference pages, release notes, field metadata, and deprecation notices as authoritative.
 - Verify the API version before implementation. Do not assume a previously used version, resource, field, enum, or service still exists.
 - Separate the target customer ID from the login customer ID. Use the manager account as `login-customer-id` only when access is through that manager.
-- Require OAuth 2.0 credentials and a developer token. Never log access tokens, refresh tokens, service-account private keys, client secrets, or developer tokens.
+- Require OAuth 2.0 credentials from a Google Cloud project with the appropriate Google Ads API access level and confirm the principal's Ads account permissions. The legacy developer-token header is optional and ignored by the Google Ads API; never log it or other credentials.
 - Prefer resource names returned by the API or official helper builders over manually constructed identifiers.
 - Read existing state before mutating unless the caller already provides a verified resource name and intended current state.
 - Use the minimum mutation set. Keep newly created delivery objects paused where supported until budget, bidding, targeting, creative, policy, tracking, and schedule are explicitly ready.
@@ -54,7 +54,7 @@ Read [references/current-api.md](references/current-api.md) first.
 
 - [current-api.md](references/current-api.md): version and lifecycle snapshot
   checked 2026-12-11, official sources, and version-sensitive areas.
-- [authentication-and-account-context.md](references/authentication-and-account-context.md): OAuth 2.0, developer tokens, customer IDs, manager accounts, headers, and secrets.
+- [authentication-and-account-context.md](references/authentication-and-account-context.md): OAuth 2.0, Cloud project access, customer IDs, manager accounts, headers, and secrets.
 - [resource-and-mutation-model.md](references/resource-and-mutation-model.md): resources, services, mutate patterns, update masks, temporary IDs, validation, and partial failure.
 - [gaql-and-reporting.md](references/gaql-and-reporting.md): GAQL, Search/SearchStream, pagination/streaming, field compatibility, reporting, dates, segments, and reproducibility.
 - [batching-quotas-and-errors.md](references/batching-quotas-and-errors.md): BatchJobService, operation limits, quotas, retries, concurrency, structured errors, and reconciliation.

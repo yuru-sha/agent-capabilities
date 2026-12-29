@@ -19,8 +19,13 @@ https://developers.google.com/google-ads/api/docs/best-practices/quotas
 As verified on 2026-10-05:
 - standard mutate requests allow up to 10,000 mutate operations per request;
 - Google Ads client libraries configure a 64 MB maximum gRPC response size;
-- daily API-operation allowance depends on developer-token access level;
 - individual services can impose stricter per-request or per-second limits.
+
+Since the 2026-09-09 developer-token sunset, daily API-operation allowances
+are determined by the access level of the Google Cloud project owning the
+OAuth credentials. Account for operations across all workloads sharing that
+project, not separate legacy developer tokens. See the [current access and
+quota guidance](https://developers.google.com/google-ads/api/docs/best-practices/quotas).
 
 The mutation best-practices documentation also describes larger special-case limits for some operation families and BatchJobService request/job sizing. Re-check current limits before implementing chunk sizes.
 

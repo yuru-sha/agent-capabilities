@@ -4,7 +4,7 @@
 
 Google Ads API calls require:
 - OAuth 2.0 authorization;
-- a Google Ads developer token;
+- a Google Cloud project with the Google Ads API enabled and the appropriate API access level;
 - the target customer ID;
 - a `login-customer-id` when the authenticated principal reaches the target through a manager account.
 
@@ -34,17 +34,32 @@ Do not guess the manager context from a resource name alone.
 
 For REST calls, expect:
 - `Authorization: Bearer <access-token>`
-- `developer-token: <developer-token>`
+- optional legacy `developer-token: <developer-token>` (ignored by the Google Ads API since 2026-09-09; omit for new integrations)
 - `login-customer-id: <manager-customer-id>` when required
 - normal content headers for the chosen transport.
 
 Capture the response `request-id` for support and diagnostics. Do not log secret-bearing request headers.
 
-## Access and developer token levels
+## API access and Cloud projects
 
-Developer-token access level controls allowed environments and daily operation limits. Verify the current access level and quota before designing bulk jobs.
+Google retired developer tokens for the Google Ads API on 2026-09-09.
+Access levels and daily operation allowances now belong to the Cloud project
+that owns the OAuth client or service account. Manage API access in the Google
+Cloud Console, not the Ads manager account's legacy API Center. Enable the API
+for Test access; obtain an appropriate production access level (Explorer,
+Basic, or Standard) before making production requests.
 
-Do not assume that a token that works for test accounts can access production accounts.
+Do not confuse project-level API approval with the authenticated principal's
+permission to the target Ads account. In v25 and later, production requests
+from a Test-access project return
+`AuthorizationError.CLOUD_PROJECT_NOT_APPROVED_FOR_PRODUCTION`; earlier
+versions return `AuthorizationError.ACTION_NOT_PERMITTED` in this case.
+Do not treat these errors as transient. Legacy clients can still send a
+`developer-token` header, but the server ignores it; check the client library's
+release notes before removing a locally required config field. The separate
+App Conversion Tracking API still requires a developer token.
+
+[API access management and developer token sunset](https://developers.google.com/google-ads/api/docs/api-policy/developer-token)
 
 ## Secret handling
 
@@ -63,7 +78,7 @@ Before the first mutation, verify:
 1. the target customer ID;
 2. the login customer ID or direct-access path;
 3. OAuth principal access to that hierarchy;
-4. developer-token access level;
+4. the OAuth credentials' owning Cloud project and its API access level;
 5. API version;
 6. whether the target is test or production;
 7. billing/funding and account status when delivery is in scope.
